@@ -4,6 +4,7 @@ import numpy as np
 import logging
 
 img = cv2.imread('lena.png')
+assert img is not None, 'Failed to load lena.png'
 
  
 # cv2.imshow('lena', img)
@@ -261,12 +262,12 @@ img = cv2.imread('lena.png')
 # 时域：信号随时间变化（我们直观看到的波形）
 # 频域：信号由哪些频率分量组成（频谱图）
 
-import cv2
-
 # 创建MOG2背景分离器
 bg_sub = cv2.createBackgroundSubtractorMOG2(history=500, varThreshold=16, detectShadows=True)
 
 cap = cv2.VideoCapture("test.mp4")
+if not cap.isOpened():
+    raise RuntimeError('Failed to open test.mp4')
 while cap.isOpened():
     ret, frame = cap.read()
     if not ret:
